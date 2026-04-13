@@ -1,9 +1,18 @@
+import { Activity, Shield, Wind, Wrench, type LucideIcon } from "lucide-react";
+
 export type ServiceIconKey = "wrench" | "activity" | "shield" | "wind";
 
 export type ServiceItem = {
   icon: ServiceIconKey;
   title: string;
   text: string;
+};
+
+export const serviceIconMap: Record<ServiceIconKey, LucideIcon> = {
+  wrench: Wrench,
+  activity: Activity,
+  shield: Shield,
+  wind: Wind,
 };
 
 export const services: ServiceItem[] = [

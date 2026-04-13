@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Star } from "lucide-react";
 
 import {
@@ -9,7 +9,24 @@ import {
 } from "@/app/config/business";
 import { testimonials } from "@/app/config/testimonials";
 
+type StarRowProps = {
+  count: number;
+  className: string;
+};
+
+function StarRow({ count, className }: StarRowProps) {
+  return (
+    <div className="flex gap-1">
+      {Array.from({ length: count }).map((_, index) => (
+        <Star key={index} className={className} />
+      ))}
+    </div>
+  );
+}
+
 export function TestimonialsSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="testimonials" className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,18 +40,20 @@ export function TestimonialsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative"
+              key={testimonial.name}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20%" }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : index * 0.08,
+              }}
+              className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all"
             >
-              <div className="flex gap-1 mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                ))}
-              </div>
+              <StarRow
+                count={testimonial.rating}
+                className="w-5 h-5 text-yellow-400 fill-current"
+              />
 
               <p className="text-slate-700 italic mb-6 leading-relaxed">
                 &quot;{testimonial.text}&quot;
@@ -46,7 +65,7 @@ export function TestimonialsSection() {
                 </div>
                 <div>
                   <h4 className="font-bold text-secondary">{testimonial.name}</h4>
-                  <p className="text-slate-500 text-sm">{testimonial.date}</p>
+                  <p className="text-slate-500 text-sm">{testimonial.dateLabel}</p>
                 </div>
               </div>
             </motion.div>
@@ -55,13 +74,16 @@ export function TestimonialsSection() {
 
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-2 bg-slate-100 px-6 py-3 rounded-full">
-            <span className="text-secondary font-semibold">{TESTIMONIAL_SUMMARY_LABEL}</span>
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 text-green-500 fill-current" />
-              ))}
-            </div>
-            <span className="text-slate-500 text-sm ml-2">{TESTIMONIAL_SUMMARY_TEXT}</span>
+            <span className="text-secondary font-semibold">
+              {TESTIMONIAL_SUMMARY_LABEL}
+            </span>
+            <StarRow
+              count={5}
+              className="w-4 h-4 text-green-500 fill-current"
+            />
+            <span className="text-slate-500 text-sm ml-2">
+              {TESTIMONIAL_SUMMARY_TEXT}
+            </span>
           </div>
         </div>
       </div>
