@@ -1,9 +1,10 @@
-import { MessageCircle, Zap } from "lucide-react";
+import { Phone, Zap } from "lucide-react";
 
 import {
   BRAND_NAME_PREFIX,
   BRAND_NAME_SUFFIX,
-  WHATSAPP_URL,
+  NAV_PRIMARY_CTA_LABEL,
+  PHONE_TEL_URL,
 } from "@/app/config/business";
 
 export function NavBar() {
@@ -20,13 +21,12 @@ export function NavBar() {
           </span>
         </div>
         <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={PHONE_TEL_URL}
           className="hidden sm:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
+          aria-label={NAV_PRIMARY_CTA_LABEL}
         >
-          <MessageCircle className="w-5 h-5" />
-          <span>WhatsApp Us</span>
+          <Phone className="w-5 h-5" />
+          <span>{NAV_PRIMARY_CTA_LABEL}</span>
         </a>
       </div>
     </nav>

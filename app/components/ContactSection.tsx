@@ -5,8 +5,9 @@ import {
   ADDRESS_LINE_2,
   BUSINESS_HOURS_SUNDAY,
   BUSINESS_HOURS_WEEKDAYS,
-  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
   MAPS_URL,
+  PHONE_TEL_URL,
 } from "@/app/config/business";
 
 export function ContactSection() {
@@ -40,7 +41,12 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-bold text-lg text-secondary mb-1">Contact</h4>
-                  <p className="text-slate-600">{CONTACT_PHONE}</p>
+                  <a
+                    href={PHONE_TEL_URL}
+                    className="text-slate-600 hover:text-secondary transition-colors"
+                  >
+                    {CONTACT_PHONE_DISPLAY}
+                  </a>
                 </div>
               </div>
 
