@@ -5,12 +5,15 @@ export const CONTACT_PHONE = "+601110880307";
 export const CONTACT_PHONE_DISPLAY = "+60 11-1088 0307";
 export const PHONE_TEL_URL = `tel:${CONTACT_PHONE}`;
 
-export const WHATSAPP_URL = "https://wa.me/601110880307";
-
 export const HERO_IMAGE_URL =
   "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=2000";
-
-export const HERO_BADGE_TEXT = "4.8/5 Star Google Rating";
+export const HERO_BADGE_TEXT = "4.8/5 Google Reviews";
+export const HERO_HEADING = "Trusted Auto Care in Petaling Jaya";
+export const HERO_HEADING_HIGHLIGHT = "Done Right the First Time.";
+export const HERO_SUBHEADING =
+  "From routine servicing to diagnostics, RevvUp Auto keeps your vehicle reliable and safe. Call now for same-day availability and transparent pricing.";
+export const HERO_PRIMARY_CTA_LABEL = "Call Now";
+export const HERO_SECONDARY_CTA_LABEL = "Get Directions";
 
 export const ADDRESS_LINE_1 = "87, Jalan SS 25/32, Taman Mayang,";
 export const ADDRESS_LINE_2 = "47301 Petaling Jaya, Selangor";
