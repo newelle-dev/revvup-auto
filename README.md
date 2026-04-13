@@ -6,7 +6,7 @@ Professional auto workshop landing site built with Next.js for RevvUp Auto, base
 
 This repository contains a single-page business site with a conversion-first layout:
 
-1. Capture attention with a high-impact hero and immediate WhatsApp CTA.
+1. Capture attention with a high-impact hero and immediate call/directions CTA.
 2. Explain core workshop services clearly.
 3. Build confidence with customer testimonials.
 4. Drive visit intent through clear workshop contact and location details.
@@ -39,7 +39,7 @@ This creates a clear funnel from awareness to trust to contact action.
 
 Business content is centralized in `app/config` and consumed by components:
 
-- `business.ts`: brand constants, WhatsApp URL, hero image/badge text, address, phone, business hours, map URL, footer copy, testimonial summary labels
+-- `business.ts`: brand constants, call/directions CTA labels, hero copy, address, phone, business hours, map URLs, footer copy, testimonial summary labels
 - `services.ts`: service cards and icon keys
 - `testimonials.ts`: customer testimonials with rating and recency labels
 
@@ -49,11 +49,11 @@ UI components import these modules directly, so most content updates require no 
 
 ### Navigation and CTA Surface
 
-- `NavBar`: fixed header with brand lockup and WhatsApp CTA (hidden on very small screens)
+- `NavBar`: fixed header with brand lockup, call CTA, and directions CTA. Includes a mobile menu and active section highlighting.
 
 ### Hero and Primary CTA
 
-- `HeroSection`: animated entry content, external hero image background, gradient overlay, WhatsApp CTA, and in-page jump link to services
+- `HeroSection`: animated entry content, external hero image background, gradient overlay, call CTA, and directions CTA
 
 ### Services and Value Explanation
 
@@ -68,8 +68,8 @@ UI components import these modules directly, so most content updates require no 
 ### Contact and Location
 
 - `ContactSection`: displays address, phone, and business hours sourced from config
-- Includes external map CTA (`MAPS_URL`)
-- Right-side map panel is currently a placeholder container with commented iframe example
+- Includes a live map iframe embed via `MAPS_EMBED_URL`
+- Call and directions CTA buttons are CTA-only (no form)
 
 ### Footer
 
@@ -147,7 +147,7 @@ public/              Static assets
 
 - `app/page.tsx`: Main section composition and funnel order
 - `app/layout.tsx`: App metadata and root HTML/body setup
-- `app/config/business.ts`: Contact and business constants + WhatsApp URL
+-- `app/config/business.ts`: Contact + CTA constants and hero copy
 - `app/config/services.ts`: Service definitions and icon key typing
 - `app/config/testimonials.ts`: Testimonial data source
 
@@ -158,15 +158,22 @@ No environment variables are required for the current app behavior.
 To change business content, edit:
 
 - `app/config/business.ts`
-  - `WHATSAPP_URL`
+  - `CONTACT_PHONE`
+  - `CONTACT_PHONE_DISPLAY`
+  - `PHONE_TEL_URL`
   - `HERO_IMAGE_URL`
   - `HERO_BADGE_TEXT`
+  - `HERO_HEADING`
+  - `HERO_HEADING_HIGHLIGHT`
+  - `HERO_SUBHEADING`
+  - `HERO_PRIMARY_CTA_LABEL`
+  - `HERO_SECONDARY_CTA_LABEL`
   - `ADDRESS_LINE_1`
   - `ADDRESS_LINE_2`
-  - `CONTACT_PHONE`
   - `BUSINESS_HOURS_WEEKDAYS`
   - `BUSINESS_HOURS_SUNDAY`
   - `MAPS_URL`
+  - `MAPS_EMBED_URL`
   - `FOOTER_COMPANY_NAME`
 - `app/config/services.ts` for service cards
 - `app/config/testimonials.ts` for testimonial entries
