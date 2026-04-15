@@ -1,251 +1,111 @@
-"use client";
+import { motion, AnimatePresence } from "motion/react";
+import { Menu, X, MessageCircle, Zap } from "lucide-react";
+import React from "react";
 
-import { MapPin, Menu, Phone, X, Zap } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+type NavLink = { name: string; href: string; id: string };
 
-import {
-  BRAND_NAME_PREFIX,
-  BRAND_NAME_SUFFIX,
-  MAPS_URL,
-  NAV_LINKS,
-  NAV_PRIMARY_CTA_LABEL,
-  NAV_SECONDARY_CTA_LABEL,
-  PHONE_TEL_URL,
-} from "@/app/config/business";
-
-export function NavBar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
-  const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
-
-  const sectionIds = useMemo(
-    () => NAV_LINKS.map((link) => link.href.replace("#", "")),
-    [],
-  );
-
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-
-    if (!sections.length) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visibleEntries.length) {
-          setActiveSection(visibleEntries[0].target.id);
-        }
-      },
-      {
-        threshold: [0.2, 0.6, 1],
-        rootMargin: "-40% 0px -45% 0px",
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, [sectionIds]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      document.body.style.overflow = "";
-      return;
-    }
-
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      // move focus into the mobile menu (first link)
-      setTimeout(() => firstMobileLinkRef.current?.focus(), 0);
-    } else {
-      // return focus to the toggle button when menu closes
-      toggleButtonRef.current?.focus();
-    }
-  }, [isOpen]);
-
-  const handleMenuKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key !== "Tab") return;
-
-    const container = menuRef.current;
-    if (!container) return;
-
-    const focusable = Array.from(
-      container.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      ),
-    ).filter((el) => !el.hasAttribute("disabled"));
-
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    } else if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    }
-  };
-
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
-
+export default function Navbar({
+  navLinks,
+  activeSection,
+  isMenuOpen,
+  setIsMenuOpen,
+}: {
+  navLinks: NavLink[];
+  activeSection: string;
+  isMenuOpen: boolean;
+  setIsMenuOpen: (v: boolean) => void;
+}) {
   return (
-    <nav className="fixed top-0 w-full z-50 bg-secondary/80 backdrop-blur-md border-b border-white/10">
+    <nav className="fixed top-0 w-full z-50 bg-secondary/90 backdrop-blur-lg border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a
-          href="#hero"
-          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary rounded-full"
-        >
-          <div className="bg-primary p-1.5 rounded-lg">
-            <Zap className="w-6 h-6 text-white fill-current" />
-          </div>
-          <span className="text-xl font-extrabold tracking-tighter text-white uppercase">
-            {BRAND_NAME_PREFIX}
-            <span className="text-primary">{BRAND_NAME_SUFFIX}</span>
-          </span>
-        </a>
+        <div className="flex items-center gap-2">
+          <a href="#hero" className="flex items-center gap-2">
+            <div className="bg-primary p-1.5 rounded-lg">
+              <Zap className="w-6 h-6 text-white fill-current" />
+            </div>
+            <span className="text-xl font-extrabold tracking-tighter text-white uppercase">
+              RevvUp<span className="text-primary">Auto</span>
+            </span>
+          </a>
+        </div>
 
         <div className="hidden md:flex items-center gap-8">
-          <div className="flex items-center gap-6">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
-
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className={`text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary rounded-full px-2 py-1 ${
-                    isActive ? "text-primary" : "text-white/80 hover:text-white"
-                  }`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-          <div className="flex items-center gap-3">
+          {navLinks.map((link) => (
             <a
-              href={PHONE_TEL_URL}
-              className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
+              key={link.name}
+              href={link.href}
+              className={`font-medium transition-all duration-300 relative py-2 ${
+                activeSection === link.id ? "text-primary" : "text-slate-300 hover:text-white"
+              }`}
             >
-              <Phone className="w-4 h-4" />
-              {NAV_PRIMARY_CTA_LABEL}
+              {link.name}
+              {activeSection === link.id && (
+                <motion.div
+                  layoutId="activeNav"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
             </a>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 text-white/90 hover:text-white hover:border-white/40 px-4 py-2 rounded-full text-sm font-semibold transition-colors"
-            >
-              <MapPin className="w-4 h-4" />
-              {NAV_SECONDARY_CTA_LABEL}
-            </a>
-          </div>
+          ))}
         </div>
 
-        <button
-          type="button"
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
+        <div className="flex items-center gap-4">
+          <a
+            href="https://wa.me/601110880307"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>WhatsApp Us</span>
+          </a>
 
-        <div
-          id="mobile-menu"
-          ref={menuRef}
-          onKeyDown={handleMenuKeyDown}
-          aria-hidden={!isOpen}
-          role="dialog"
-          aria-modal={isOpen}
-          className={`md:hidden overflow-hidden transition-opacity duration-200 ${
-            isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-          }`}
-          style={{ maxHeight: isOpen ? "100vh" : "0px" }}
-        >
-          <div className="px-6 pb-6 pt-2 bg-secondary/95 border-t border-white/10 backdrop-blur-md">
-          <div className="flex flex-col gap-2">
-            {NAV_LINKS.map((link, idx) => {
-              const isActive = activeSection === link.href.replace("#", "");
-
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  ref={idx === 0 ? firstMobileLinkRef : undefined}
-                  tabIndex={isOpen ? 0 : -1}
-                  onClick={handleLinkClick}
-                  className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary ${
-                    isActive
-                      ? "bg-white/10 text-primary"
-                      : "text-white/80 hover:text-white hover:bg-white/5"
-                  }`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 flex flex-col gap-3">
-            <a
-              href={PHONE_TEL_URL}
-              tabIndex={isOpen ? 0 : -1}
-              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-3 rounded-xl font-semibold transition-all"
-              onClick={handleLinkClick}
-            >
-              <Phone className="w-4 h-4" />
-              {NAV_PRIMARY_CTA_LABEL}
-            </a>
-            <a
-              href={MAPS_URL}
-              tabIndex={isOpen ? 0 : -1}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-white/20 text-white/90 hover:text-white hover:border-white/40 px-5 py-3 rounded-xl text-sm font-semibold transition-colors"
-              onClick={handleLinkClick}
-            >
-              <MapPin className="w-4 h-4" />
-              {NAV_SECONDARY_CTA_LABEL}
-            </a>
-          </div>
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-secondary border-b border-white/10 overflow-hidden"
+          >
+            <div className="px-4 py-6 space-y-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block text-lg font-medium transition-colors ${
+                    activeSection === link.id ? "text-primary" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+              <a
+                href="https://wa.me/601110880307"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-center gap-2 bg-primary text-white px-5 py-3 rounded-xl font-bold transition-all"
+              >
+                <MessageCircle className="w-5 h-5" />
+                <span>WhatsApp Us</span>
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

@@ -40,6 +40,7 @@ This creates a clear funnel from awareness to trust to contact action.
 Business content is centralized in `app/config` and consumed by components:
 
 -- `business.ts`: brand constants, call/directions CTA labels, hero copy, address, phone, business hours, map URLs, footer copy, testimonial summary labels
+
 - `services.ts`: service cards and icon keys
 - `testimonials.ts`: customer testimonials with rating and recency labels
 
@@ -147,7 +148,7 @@ public/              Static assets
 
 - `app/page.tsx`: Main section composition and funnel order
 - `app/layout.tsx`: App metadata and root HTML/body setup
--- `app/config/business.ts`: Contact + CTA constants and hero copy
+  -- `app/config/business.ts`: Contact + CTA constants and hero copy
 - `app/config/services.ts`: Service definitions and icon key typing
 - `app/config/testimonials.ts`: Testimonial data source
 
