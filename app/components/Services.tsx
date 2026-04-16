@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Wrench, Activity, Shield, Wind } from "lucide-react";
 import React from "react";
 
-const iconMap: Record<string, JSX.Element> = {
+const iconMap: Record<string, React.ReactNode> = {
   Wrench: <Wrench className="w-8 h-8" />,
   Activity: <Activity className="w-8 h-8" />,
   Shield: <Shield className="w-8 h-8" />,
