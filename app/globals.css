@@ -9,6 +9,31 @@
   --color-secondary: #0f172a;
 }
 
+@keyframes testimonial-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  .testimonial-marquee-track {
+    @apply flex w-max items-stretch gap-4;
+    animation: testimonial-marquee 46s linear infinite;
+    will-change: transform;
+  }
+
+  .testimonial-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .testimonial-card {
+    @apply w-[85vw] max-w-sm shrink-0 min-h-64 md:w-88;
+  }
+}
+
 @layer base {
   body {
     @apply font-sans bg-white text-slate-900 antialiased;
@@ -34,6 +59,10 @@
   }
 
 @media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

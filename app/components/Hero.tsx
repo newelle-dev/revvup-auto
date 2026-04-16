@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Star, MessageCircle, ChevronRight, Check, Shield, Wrench, Zap, MapPin } from "lucide-react";
+import { Star, MessageCircle, Check, Shield, Wrench, MapPin } from "lucide-react";
 import React from "react";
 
 export default function Hero({}: {}) {

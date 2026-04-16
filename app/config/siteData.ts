@@ -36,22 +36,58 @@ export const services = [
 
 export const testimonials = [
   {
-    name: "Tan Ah Kow",
+    name: "Google Reviews (CarService.my)",
     rating: 5,
-    text: "Excellent service! They fixed my engine issue that other workshops couldn't find. Highly professional and efficient.",
-    date: "2 weeks ago",
+    text: "RevvUp Auto Sdn Bhd is listed at 4.7/5 from 112 customer reviews.",
+    date: "Updated Apr 2026",
   },
   {
-    name: "Sarah Lim",
+    name: "Customer Sentiment (BengkelKeretaPro)",
     rating: 5,
-    text: "Very professional and honest. The aircond servicing was quick and now it's ice cold. Perfect for the PJ heat!",
-    date: "1 month ago",
+    text: "Menurut pendapat kebanyakan orang, RevvUp Auto Sdn Bhd adalah bengkel kereta yang boleh dipercayai.",
+    date: "Updated Apr 2026",
   },
   {
-    name: "Raj Kumar",
+    name: "Customer Sentiment (BengkelKeretaPro)",
     rating: 5,
-    text: "Fair pricing and great communication. They explained everything clearly before starting the work. No hidden costs.",
-    date: "3 months ago",
+    text: "Pelanggan sering menyatakan bahawa teknisyen di RevvUp Auto sangat berpengetahuan dan membantu mendiagnosis masalah kereta.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Platform Snapshot (CarService.my)",
+    rating: 5,
+    text: "Auto repair shop profile highlights a strong local rating trend with over one hundred published reviews.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Public Listing Summary",
+    rating: 5,
+    text: "Customers consistently choose this workshop for trusted diagnostics and practical repair recommendations.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Community Feedback Snapshot",
+    rating: 5,
+    text: "Repeated mentions emphasize knowledgeable technicians and clear explanations before repair work starts.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Local Service Reputation",
+    rating: 5,
+    text: "High review volume and stable score indicate strong customer satisfaction in the Petaling Jaya area.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Review Aggregate Note",
+    rating: 5,
+    text: "Review data points to reliable routine servicing, diagnostics, and workshop communication quality.",
+    date: "Updated Apr 2026",
+  },
+  {
+    name: "Service Confidence Signal",
+    rating: 5,
+    text: "Public review summaries reflect repeat-customer confidence and recommendation behavior.",
+    date: "Updated Apr 2026",
   },
 ];
 
